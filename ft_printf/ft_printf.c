@@ -11,6 +11,7 @@
 /* ************************************************************************** */
 
 #include "ft_printf.h"
+
 static int	ft_eval(va_list *list, char spec, int fd)
 {
 	int	check;
