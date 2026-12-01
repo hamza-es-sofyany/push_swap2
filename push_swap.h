@@ -6,7 +6,7 @@
 /*   By: iel-hana <iel-hana@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 13:08:25 by iel-hana          #+#    #+#             */
-/*   Updated: 2026/11/30 16:22:07 by iel-hana         ###   ########.fr       */
+/*   Updated: 2026/12/01 14:20:08 by iel-hana         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,7 +66,6 @@ void	push(int *from, int *nfrom, int *to, int *nto);
 void	rotate(int *s, int n);
 void	rev_rotate(int *s, int n);
 
-void	sa(int *a, int na);
 void	pa(int *a, int *na, int *b, int *nb);
 void	pb(int *a, int *na, int *b, int *nb);
 void	ra(int *a, int na);
