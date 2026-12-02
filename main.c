@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: iel-hana <iel-hana@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: hes-sofy <hes-sofy>                        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 13:52:17 by iel-hana          #+#    #+#             */
-/*   Updated: 2026/12/01 14:06:52 by iel-hana         ###   ########.fr       */
+/*   Updated: 2026/12/02 18:02:48 by hes-sofy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,12 +14,22 @@
 
 static int	all_in_one(int count, char **argv, int *a, int *na)
 {
-	int	i;
+	int		i;
+	char	*s;
 
 	i = 0;
 	while (i < count)
 	{
-		if (!parsing(argv[i], a, na))
+		if (!a)
+		{
+			s = argv[i];
+			while (*s)
+			{
+				(*na)++;
+				s++;
+			}
+		}
+		else if (!parsing(argv[i], a, na))
 			return (0);
 		i++;
 	}
@@ -59,8 +69,10 @@ static int	run_it(int algo, int bench, char **args, int count)
 
 	if (count <= 0)
 		return (0);
-	a = malloc(count * sizeof(int));
-	b = malloc(count * sizeof(int));
+	na = 0;
+	all_in_one(count, args, NULL, &na);
+	a = malloc((na + 1) * sizeof(int));
+	b = malloc((na + 1) * sizeof(int));
 	na = 0;
 	if (!a || !b || !all_in_one(count, args, a, &na))
 		return (fail(a, b));
@@ -82,8 +94,6 @@ int	main(int argc, char **argv)
 	int	bench;
 	int	flag;
 
-	if (argc < 2)
-		return (0);
 	algo = 4;
 	bench = 0;
 	i = 1;
