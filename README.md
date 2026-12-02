@@ -28,13 +28,29 @@ make fclean  # Remove object files and the executable
 make re      # Clean and rebuild the project
 ```
 
+
 ### Execution
 
-Run the program by passing each integer as a separate command-line argument. The first integer is the top of Stack A.
+The program accepts integers in three input formats:
 
+**1. Separate arguments**
 ```bash
 ./push_swap 4 67 3 87 23
 ```
+
+**2. Multiple integers inside quoted arguments**
+```bash
+./push_swap "4 67 3" "87 23"
+```
+
+**3. Mixed input formats**
+```bash
+./push_swap "4 67" 3 "87 23"
+```
+
+All input formats are processed in the same way.
+
+Each integer must be unique and within the `int` range. Positive and negative values are supported, including an optional `+` or `-` sign. Extra whitespace between integers is accepted.
 
 Adaptive is the default strategy. To select a strategy explicitly, use one of these options:
 
@@ -48,16 +64,17 @@ Adaptive is the default strategy. To select a strategy explicitly, use one of th
 To enable benchmark reporting, add `--bench` together with an optional strategy selector:
 
 ```bash
-./push_swap --bench --adaptive 4 67 3 87 23
+./push_swap --bench --adaptive "4 67 3" "87 23"
 ```
 
 Sorting operations are written to standard output. Benchmark information is written to standard error. To save them separately:
 
 ```bash
-./push_swap --bench --adaptive 4 67 3 87 23 > operations.txt 2> benchmark.txt
+./push_swap --bench --adaptive "4 67 3" "87 23" > operations.txt 2> benchmark.txt
 ```
 
 If no arguments are provided, the program exits without displaying anything. Invalid input, values outside the `int` range, and duplicate numbers produce `Error` on standard error.
+
 
 ## Stack Operations
 
